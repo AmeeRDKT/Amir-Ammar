@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر إلكتروني - مشروع جامعي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                <span>متجرنا</span>
+            </div>
+            <div class="search-box">
+                <select id="categoryFilter">
+                    <option value="all">جميع الفئات</option>
+                    <option value="electronics">إلكترونيات</option>
+                    <option value="clothing">ملابس</option>
+                    <option value="books">كتب</option>
+                </select>
+                <input type="text" id="searchInput" placeholder="ابحث عن منتج...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        
+        <div class="nav-right">
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+                <div class="cart-preview" id="cartPreview">
+                    <div class="cart-items-list"></div>
+                    <div class="cart-total">
+                        <span>الإجمالي:</span>
+                        <span id="previewTotal">0 ر.س</span>
+                    </div>
+                    <button id="viewCartBtn">عرض العربة</button>
+                </div>
+            </div>
+            <div class="user-menu">
+                <button id="loginBtn"><i class="fas fa-user"></i> تسجيل دخول</button>
+                <div class="admin-controls" id="adminControls">
+                    <button id="addProductBtn"><i class="fas fa-plus"></i> إضافة منتج</button>
+                    <button id="exportDataBtn"><i class="fas fa-download"></i> تصدير البيانات</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- الفئات -->
+    <div class="categories">
+        <button class="category-btn active" data-category="all">الكل</button>
+        <button class="category-btn" data-category="electronics">إلكترونيات</button>
+        <button class="category-btn" data-category="clothing">ملابس</button>
+        <button class="category-btn" data-category="books">كتب</button>
+        <button class="category-btn" data-category="home">منزل</button>
+    </div>
+
+    <!-- محتوى الصفحة -->
+    <main class="container">
+        <!-- عرض الشرائح -->
+        <section class="slider">
+            <div class="slides">
+                <div class="slide active">
+                    <div class="slide-content">
+                        <h2>خصومات تصل إلى 50%</h2>
+                        <p>اكتشف أفضل العروض على المنتجات المميزة</p>
+                        <button class="shop-now">تسوق الآن</button>
+                    </div>
+                </div>
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>أحدث المنتجات</h2>
+                        <p>احصل على أحدث التقنيات بأسعار تنافسية</p>
+                        <button class="shop-now">اكتشف المزيد</button>
+                    </div>
+                </div>
+            </div>
+            <button class="slider-btn prev"><i class="fas fa-chevron-right"></i></button>
+            <button class="slider-btn next"><i class="fas fa-chevron-left"></i></button>
+        </section>
+
+        <!-- المنتجات -->
+        <section class="products-section">
+            <h2><i class="fas fa-star"></i> المنتجات المميزة</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- المنتجات تضاف هنا بالجافاسكريبت -->
+            </div>
+        </section>
+
+        <!-- إحصائيات -->
+        <section class="stats">
+            <div class="stat-card">
+                <i class="fas fa-box-open"></i>
+                <h3 id="totalProducts">0</h3>
+                <p>منتج متوفر</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-shopping-cart"></i>
+                <h3 id="totalOrders">0</h3>
+                <p>طلب مكتمل</p>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <h3 id="totalUsers">1</h3>
+                <p>مستخدم نشط</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- نافذة المنتج المفصل -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- نافذة العربة -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content cart-modal">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-shopping-cart"></i> عربة التسوق</h2>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>عدد المنتجات:</span>
+                    <span id="cartQuantity">0</span>
+                </div>
+                <div class="summary-row">
+                    <span>المجموع الفرعي:</span>
+                    <span id="subtotal">0 ر.س</span>
+                </div>
+                <div class="summary-row total">
+                    <span>الإجمالي:</span>
+                    <span id="cartTotal">0 ر.س</span>
+                </div>
+                <button id="checkoutBtn" class="checkout-btn">إتمام الشراء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة/تعديل منتج -->
+    <div class="modal" id="productFormModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="formTitle">إضافة منتج جديد</h2>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                
+                <div class="form-group">
+                    <label for="productName"><i class="fas fa-tag"></i> اسم المنتج</label>
+                    <input type="text" id="productName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription"><i class="fas fa-align-left"></i> الوصف</label>
+                    <textarea id="productDescription" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice"><i class="fas fa-money-bill-wave"></i> السعر (ر.س)</label>
+                        <input type="number" id="productPrice" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productStock"><i class="fas fa-boxes"></i> الكمية</label>
+                        <input type="number" id="productStock" min="0" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productCategory"><i class="fas fa-filter"></i> الفئة</label>
+                    <select id="productCategory" required>
+                        <option value="electronics">إلكترونيات</option>
+                        <option value="clothing">ملابس</option>
+                        <option value="books">كتب</option>
+                        <option value="home">منزل</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productImage"><i class="fas fa-image"></i> صورة المنتج</label>
+                    <div class="image-upload">
+                        <input type="url" id="productImage" placeholder="رابط الصورة" required>
+                        <button type="button" id="browseImagesBtn" class="secondary-btn">
+                            <i class="fas fa-images"></i> معرض الصور
+                        </button>
+                    </div>
+                    <small>يمكنك استخدام روابط من <a href="https://unsplash.com" target="_blank">Unsplash</a> أو <a href="https://imgur.com" target="_blank">Imgur</a></small>
+                    <div class="image-preview" id="imagePreview"></div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">حفظ المنتج</button>
+                    <button type="button" class="cancel-btn">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- معرض الصور -->
+    <div class="modal" id="imageGallery">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-images"></i> معرض الصور</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" data-url="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="سماعات">
+                    <span>سماعات</span>
+                </div>
+                <div class="gallery-item" data-url="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w-400&h=300&fit=crop">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop" alt="أحذية">
+                    <span>أحذية رياضية</span>
+                </div>
+                <!-- يمكن إضافة المزيد من الصور -->
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-shopping-bag"></i> متجرنا</h3>
+                <p>أفضل متجر إلكتروني للشراء عبر الإنترنت</p>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <a href="#"><i class="fas fa-question-circle"></i> المساعدة</a>
+                <a href="#"><i class="fas fa-shipping-fast"></i> الشحن</a>
+                <a href="#"><i class="fas fa-undo"></i> الإرجاع</a>
+            </div>
+            <div class="footer-section">
+                <h3>اتصل بنا</h3>
+                <p><i class="fas fa-envelope"></i> info@store.com</p>
+                <p><i class="fas fa-phone"></i> +966 55 123 4567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 مشروع جامعي - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <!-- السكريبتات -->
+    <script src="script.js"></script>
+</body>
+</html>

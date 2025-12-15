@@ -1,0 +1,94 @@
+[
+    {
+        "id": 1,
+        "name": "هاتف سامسونج جالكسي S24",
+        "description": "هاتف ذكي بمواصفات عالية، شاشة 6.7 بوصة، كاميرا 108 ميجابكسل، ذاكرة 256GB",
+        "price": 3499.99,
+        "originalPrice": 3999.99,
+        "category": "electronics",
+        "image": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=300&fit=crop",
+        "stock": 15,
+        "badge": "جديد",
+        "createdAt": "2024-01-15T10:30:00.000Z"
+    },
+    {
+        "id": 2,
+        "name": "ساعة أبل الذكية",
+        "description": "ساعة ذكية مع شاشة OLED، مقاومة للماء، تتبع اللياقة البدنية",
+        "price": 1299.99,
+        "originalPrice": 1499.99,
+        "category": "electronics",
+        "image": "https://images.unsplash.com/photo-1434493650001-5d43a6fea0a7?w=400&h=300&fit=crop",
+        "stock": 8,
+        "badge": "عرض خاص",
+        "createdAt": "2024-01-14T14:20:00.000Z"
+    },
+    {
+        "id": 3,
+        "name": "تيشرت رجالي قطني",
+        "description": "تيشرت قطني عالي الجودة، مريح ومناسب لجميع الفصول",
+        "price": 89.99,
+        "category": "clothing",
+        "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop",
+        "stock": 50,
+        "badge": null,
+        "createdAt": "2024-01-13T09:15:00.000Z"
+    },
+    {
+        "id": 4,
+        "name": "كتاب تطوير الويب الشامل",
+        "description": "كتاب شامل لتعليم تطوير الويب من البداية إلى الاحتراف",
+        "price": 149.99,
+        "originalPrice": 199.99,
+        "category": "books",
+        "image": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=300&fit=crop",
+        "stock": 25,
+        "badge": "الأكثر مبيعاً",
+        "createdAt": "2024-01-12T16:45:00.000Z"
+    },
+    {
+        "id": 5,
+        "name": "سماعات لاسلكية سوني",
+        "description": "سماعات لاسلكية مع إلغاء الضوضاء، بطارية تعمل 30 ساعة",
+        "price": 799.99,
+        "category": "electronics",
+        "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop",
+        "stock": 12,
+        "badge": "جديد",
+        "createdAt": "2024-01-11T11:30:00.000Z"
+    },
+    {
+        "id": 6,
+        "name": "فستان نسائي صيفي",
+        "description": "فستان صيفي خفيف ومريح، بتصميم عصري وأنيق",
+        "price": 199.99,
+        "category": "clothing",
+        "image": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=400&h=300&fit=crop",
+        "stock": 30,
+        "badge": null,
+        "createdAt": "2024-01-10T13:20:00.000Z"
+    },
+    {
+        "id": 7,
+        "name": "آلة صنع القهوة",
+        "description": "آلة صنع قهوة أتوماتيكية مع طاحونة مدمجة، سعة 1.5 لتر",
+        "price": 599.99,
+        "originalPrice": 749.99,
+        "category": "home",
+        "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=300&fit=crop",
+        "stock": 10,
+        "badge": "خصم",
+        "createdAt": "2024-01-09T15:10:00.000Z"
+    },
+    {
+        "id": 8,
+        "name": "كتاب الذكاء الاصطناعي",
+        "description": "مقدمة شاملة في الذكاء الاصطناعي وتعلم الآلة",
+        "price": 179.99,
+        "category": "books",
+        "image": "https://images.unsplash.com/photo-1589998059171-988d887df646?w=400&h=300&fit=crop",
+        "stock": 18,
+        "badge": null,
+        "createdAt": "2024-01-08T12:45:00.000Z"
+    }
+]
